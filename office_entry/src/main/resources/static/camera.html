@@ -1,0 +1,26 @@
+<video id="video" width="320" height="240" autoplay></video>
+<button onclick="capture()">Capture</button>
+<canvas id="canvas" width="320" height="240" hidden></canvas>
+
+<script>
+navigator.mediaDevices.getUserMedia({video:true})
+.then(stream => document.getElementById('video').srcObject = stream);
+
+function capture() {
+  const canvas = document.getElementById("canvas");
+  const video = document.getElementById("video");
+  canvas.getContext("2d").drawImage(video, 0, 0);
+
+  const base64Image = canvas.toDataURL(); // string
+  fetch("/api/employee/register", {
+    method: "POST",
+    body: new URLSearchParams({
+      employeeId: "E001",
+      name: "John",
+      phoneNumber: "9876543210",
+      photoPath: base64Image
+    })
+  });
+}
+</script>
+
